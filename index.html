@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#10131b">
+  <meta name="description" content="A practical command centre for planning, researching, producing and improving an original YouTube channel.">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <title>CreatorDesk | YouTube Channel Command Centre</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand-lockup">
+        <div class="brand-mark">CD</div>
+        <div><div class="brand-name">CreatorDesk</div><div class="brand-sub">CHANNEL COMMAND CENTRE</div></div>
+      </div>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="nav-list" aria-label="Main navigation">
+        <button class="nav-item active" data-page="overview"><span class="nav-icon">◫</span> Overview</button>
+        <button class="nav-item" data-page="ideas"><span class="nav-icon">✦</span> Idea vault <span class="nav-count" id="ideaCount">0</span></button>
+        <button class="nav-item" data-page="research"><span class="nav-icon">⌕</span> Research lab</button>
+        <button class="nav-item" data-page="ai"><span class="nav-icon">✧</span> CreatorDesk AI <span class="nav-count">AI</span></button>
+        <button class="nav-item" data-page="studio"><span class="nav-icon">▣</span> Script studio</button>
+        <button class="nav-item" data-page="pipeline"><span class="nav-icon">⇢</span> Production pipeline</button>
+        <button class="nav-item" data-page="calendar"><span class="nav-icon">▦</span> Publishing calendar</button>
+        <button class="nav-item" data-page="tools"><span class="nav-icon">◷</span> Timer & reminders <span class="nav-count" id="reminderCount">0</span></button>
+        <button class="nav-item" data-page="analytics"><span class="nav-icon">⌁</span> Performance</button>
+        <button class="nav-item" data-page="guardrails"><span class="nav-icon">◈</span> Quality & policy</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="offline-card"><span class="status-dot"></span><div><strong>Local workspace</strong><small>Your work stays on this device</small></div></div>
+        <button class="nav-item" data-page="settings"><span class="nav-icon">⚙</span> Settings & backup</button>
+        <div class="sidebar-foot">Independent creator tool · Not affiliated with YouTube</div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Open menu">☰</button>
+        <div class="crumb"><span>Workspace</span><b>/</b><strong id="pageCrumb">Overview</strong></div>
+        <div class="top-actions">
+          <div class="today-pill" id="todayLabel">Today</div>
+          <button class="icon-button" id="timerShortcut" title="Timer & reminders" aria-label="Timer and reminders">◷</button>
+          <button class="icon-button" id="notifyButton" title="Enable notifications" aria-label="Enable notifications">♢</button>
+          <button class="avatar" id="quickSettings" title="Settings">C</button>
+        </div>
+      </header>
+
+      <div class="content-wrap">
+        <section class="page active" id="page-overview">
+          <div class="welcome-row">
+            <div><div class="eyebrow">YOUR CREATOR OPERATING SYSTEM</div><h1>Build with intention.<br><span class="gradient-text">Publish with purpose.</span></h1><p class="muted intro">A calm, practical system for building an original channel without spending money on a production team.</p></div>
+            <div class="today-focus"><div class="focus-top"><span class="focus-icon">✧</span><span class="eyebrow">TODAY'S FOCUS</span></div><strong id="dailyFocus">Research one useful video idea</strong><small id="dailyFocusSub">Start with the viewer's problem, not the tool.</small><button class="text-button" data-goto="research">Open research lab ↗</button></div>
+          </div>
+
+          <div class="stat-grid">
+            <div class="stat-card"><div class="stat-label">IDEAS CAPTURED</div><div class="stat-value" id="statIdeas">0</div><div class="stat-note">Build a useful backlog</div></div>
+            <div class="stat-card"><div class="stat-label">IN PRODUCTION</div><div class="stat-value" id="statProduction">0</div><div class="stat-note">Move one project forward</div></div>
+            <div class="stat-card"><div class="stat-label">PUBLISHED VIDEOS</div><div class="stat-value" id="statPublished">0</div><div class="stat-note">Quality before volume</div></div>
+            <div class="stat-card"><div class="stat-label">CHANNEL SUBSCRIBERS</div><div class="stat-value" id="statSubs">—</div><div class="stat-note">Add a snapshot in Performance</div></div>
+          </div>
+
+          <div class="section-heading"><div><div class="eyebrow">THIS WEEK</div><h2>Your operating rhythm</h2></div><button class="subtle-button" data-goto="calendar">Manage schedule ↗</button></div>
+          <div class="week-grid" id="weekGrid"></div>
+
+          <div class="dashboard-grid">
+            <div class="panel"><div class="panel-head"><div><div class="eyebrow">NEXT ACTIONS</div><h3>Keep the pipeline moving</h3></div><button class="tiny-link" data-goto="pipeline">View all ↗</button></div><div id="nextActions" class="action-list"></div></div>
+            <div class="panel coach-panel"><div class="panel-head"><div><div class="eyebrow">CREATORDESK INTELLIGENCE</div><h3>Your AI strategy desk</h3></div><span class="coach-spark">✦</span></div><p class="muted">Ask Gemini to research an angle, challenge your idea, improve a hook or help plan your next upload.</p><div class="coach-prompts"><button class="prompt-chip" data-coach="research">Find better video angles</button><button class="prompt-chip" data-coach="script">Improve my video hook</button><button class="prompt-chip" data-coach="review">Review my channel strategy</button></div><div class="small-note">Requires a connected Gemini API on the secure app server.</div></div>
+          </div>
+          <div class="principle-banner"><div class="principle-symbol">◎</div><div><strong>The CreatorDesk rule</strong><p>Every video must answer a real viewer question, add your own explanation, and deliver what its title promises.</p></div><button class="text-button" data-goto="guardrails">See quality checks ↗</button></div>
+        </section>
+
+        <section class="page" id="page-ideas">
+          <div class="page-title-row"><div><div class="eyebrow">CAPTURE BEFORE YOU FORGET</div><h1>Idea vault</h1><p class="muted">Store concepts, score them, and choose the next video based on value rather than excitement alone.</p></div><button class="primary-button" id="newIdeaBtn">＋ New idea</button></div>
+          <div class="filter-row"><input id="ideaSearch" class="search-input" placeholder="Search your ideas…" aria-label="Search ideas"><select id="ideaFilter" class="select-input"><option value="all">All ideas</option><option value="shortlist">Shortlisted</option><option value="inproduction">In production</option><option value="published">Published</option></select></div>
+          <div id="ideasList" class="idea-grid"></div>
+        </section>
+
+        <section class="page" id="page-research">
+          <div class="page-title-row"><div><div class="eyebrow">DEMAND BEFORE PRODUCTION</div><h1>Research lab</h1><p class="muted">Study what viewers are asking, compare public videos, then find a fresh angle. Never copy another creator's work.</p></div><div class="research-badge"><span class="status-dot"></span> Research workspace</div></div>
+          <div class="research-layout">
+            <div class="panel research-panel"><div class="eyebrow">YOUTUBE VIDEO DISCOVERY</div><h3>Search public videos</h3><p class="muted small">With a YouTube Data API key, fetch public video titles, channels, publish dates and view counts. Without a key, open a targeted YouTube search.</p><form id="ytSearchForm" class="search-form"><input id="ytQuery" class="search-input" placeholder="e.g. how DNS works for beginners" required><button class="primary-button" type="submit">Search videos</button></form><div class="research-tools"><label class="field-label">Sort by<select id="ytOrder" class="select-input"><option value="relevance">Relevance</option><option value="date">Newest</option><option value="viewCount">View count</option></select></label><label class="field-label">Results<select id="ytMax" class="select-input"><option>5</option><option selected>10</option><option>15</option></select></label></div><div id="researchResults" class="research-results"><div class="empty-state compact"><div class="empty-symbol">⌕</div><strong>Your next useful insight starts here.</strong><p>Search a topic to inspect public video ideas and spot gaps worth exploring.</p></div></div></div>
+            <div class="panel research-side"><div class="eyebrow">RESEARCH WITHOUT COPYING</div><h3>What to look for</h3><div class="research-check"><b>01</b><div><strong>Repeated viewer questions</strong><p>Look for confusion in comments, not just high view counts.</p></div></div><div class="research-check"><b>02</b><div><strong>Content gaps</strong><p>What is missing, outdated, too advanced or poorly explained?</p></div></div><div class="research-check"><b>03</b><div><strong>A distinct point of view</strong><p>What demonstration, example or explanation can you add?</p></div></div><div class="research-check"><b>04</b><div><strong>Evidence and sources</strong><p>Save source links and verify claims before recording.</p></div></div><button class="outline-button full" id="openTrends">Open YouTube Studio ↗</button><div class="small-note">Public video metadata is not proof of demand. Validate with your own audience and YouTube Studio's Trends tab when available.</div></div>
+          </div>
+          <div class="panel research-notes"><div class="panel-head"><div><div class="eyebrow">FIELD NOTES</div><h3>What did you learn?</h3></div><span class="muted small">Saved on this device</span></div><textarea id="researchNotes" class="textarea" rows="4" placeholder="Record recurring questions, content gaps, useful examples and source links…"></textarea><div class="right-actions"><button class="outline-button" id="saveResearchNotes">Save research notes</button></div></div>
+        </section>
+
+        <section class="page" id="page-ai">
+          <div class="page-title-row"><div><div class="eyebrow">YOUR IN-APP AI ASSISTANT</div><h1>CreatorDesk Intelligence</h1><p class="muted">A Gemini-powered assistant for your channel, plus direct analysis of public YouTube videos.</p></div><div class="ai-engine-label"><span class="status-dot warn" id="aiStatusDot"></span><span id="aiStatusText">Checking secure AI connection…</span></div></div>
+          <div class="ai-connection-strip" id="aiConnectionInfo"><strong>Gemini Helium</strong><span>Video-aware AI model · API key stays on the server</span><button class="text-button" id="refreshAiStatus" type="button">Check connection</button></div>
+          <div class="ai-access-panel" id="aiAccessPanel" hidden>
+            <div><strong>This CreatorDesk server is password-protected.</strong><p class="muted small">Enter the private app password supplied by the person who hosts this copy. It is kept in this browser tab only.</p></div>
+            <form id="aiAccessForm" class="ai-access-form"><input id="aiAccessPassword" class="text-input" type="password" autocomplete="current-password" placeholder="Private app password" required><button class="primary-button" type="submit">Unlock</button></form>
+          </div>
+          <div class="ai-workspace-grid">
+            <div class="panel ai-chat-panel">
+              <div class="panel-head"><div><div class="eyebrow">GEMINI CHAT</div><h3>Ask your creator assistant</h3></div><button class="tiny-link" id="clearAiChat" type="button">Clear chat</button></div>
+              <div class="ai-chat-context"><span class="context-dot"></span><span>Channel context: <b id="aiChannelContext">Tech Explained · Technology education</b></span><span class="context-note">Recent chat is kept in this tab only</span></div>
+              <div class="ai-chat-messages" id="aiChatMessages" aria-live="polite"><div class="ai-message assistant"><div class="ai-message-avatar">CD</div><div class="ai-message-body"><strong>CreatorDesk AI</strong><p>I'm ready to help you plan and improve useful technology, cybersecurity and beginner programming videos. Ask me a question or choose a prompt below.</p></div></div></div>
+              <div class="ai-suggestions"><button class="prompt-chip" data-ai-suggestion="Give me three strong video ideas for my channel this week. Separate evergreen ideas from time-sensitive ones and explain how to validate each idea.">Video ideas</button><button class="prompt-chip" data-ai-suggestion="Critique this video idea. Identify its weakest assumption, the viewer problem, the most useful demonstration, and a more original angle.">Critique an idea</button><button class="prompt-chip" data-ai-suggestion="Help me create a beginner-friendly YouTube script with a strong opening, clear teaching sequence and practical visual demonstrations. Ask for missing details before assuming personal experience.">Build a script</button></div>
+              <form id="aiChatForm" class="ai-chat-form"><textarea id="aiMessage" class="textarea" rows="3" maxlength="6000" placeholder="Ask CreatorDesk AI anything about your channel…" required></textarea><div class="ai-chat-actions"><span class="small muted">Verify important facts before publishing.</span><button class="primary-button" id="sendAiMessage" type="submit">Send to Gemini ↗</button></div></form>
+            </div>
+            <div class="panel ai-video-panel">
+              <div class="eyebrow">PUBLIC YOUTUBE VIDEO ANALYSER</div><h3>Let Gemini watch a video</h3><p class="muted small">Paste a public YouTube link. Gemini receives the video as video input, so it can examine the actual content rather than guessing from the title.</p>
+              <form id="videoAnalysisForm" class="form-stack"><label class="field-label">YouTube video URL<input id="videoAnalysisUrl" class="text-input" type="url" inputmode="url" placeholder="https://www.youtube.com/watch?v=..." required></label><label class="field-label">Analysis focus<select id="videoAnalysisFocus" class="select-input"><option value="full">Full creator breakdown</option><option value="hook">Opening and hook only</option><option value="teaching">Teaching clarity and structure</option><option value="gaps">Content gaps and original opportunities</option><option value="visuals">Visual storytelling and demonstrations</option></select></label><button class="primary-button full" id="analyseVideoButton" type="submit">Analyse this video with Gemini</button></form>
+              <div class="ai-video-note"><strong>What it can return</strong><p>Summary, structure, hook, explanation quality, useful moments, content gaps, and original ideas for your own video.</p></div>
+              <div class="ai-video-note warning-note"><strong>Access limits</strong><p>Only public videos are supported. Private or unlisted links will fail. The YouTube URL feature is in preview. Google currently lists an 8-hour-per-day free-tier video cap; quotas and pricing may change. <a class="resource-link" href="https://aistudio.google.com/docs/video-understanding#youtube" target="_blank" rel="noopener">Check Google's video limits ↗</a></p></div>
+              <div class="small-note">CreatorDesk analyses; it does not download, repost or copy another creator's video.</div>
+            </div>
+          </div>
+          <div class="panel ai-analysis-result-panel" id="videoAnalysisResultPanel" hidden><div class="panel-head"><div><div class="eyebrow">GEMINI VIDEO REPORT</div><h3 id="videoAnalysisResultTitle">Video analysis</h3></div><div class="video-actions"><button class="mini-button" id="copyVideoAnalysis" type="button">Copy report</button><button class="mini-button" id="saveVideoAnalysis" type="button">Save to research notes</button></div></div><div class="ai-video-result" id="videoAnalysisResult" aria-live="polite"></div></div>
+          <div class="ai-footnote"><strong>Privacy and control:</strong> your Gemini key is stored only in the server environment. Prompts and video links are sent to Google's Gemini API for processing; CreatorDesk does not save them on its server. Chat history stays in this browser tab.</div>
+        </section>
+
+        <section class="page" id="page-studio">
+          <div class="page-title-row"><div><div class="eyebrow">FROM IDEA TO VIEWER VALUE</div><h1>Script studio</h1><p class="muted">Build a strong brief, then use the strategy assistant to turn it into a complete, original script.</p></div><span class="studio-tag">NO TEMPLATE SPAM</span></div>
+          <div class="studio-grid"><div class="panel"><div class="eyebrow">VIDEO BRIEF</div><h3>Give the video a clear job</h3><form id="briefForm" class="form-stack"><label class="field-label">Working title<input id="briefTitle" class="text-input" placeholder="What happens when you type a website address?" required></label><label class="field-label">Target viewer<input id="briefAudience" class="text-input" placeholder="A beginner who uses the internet but doesn't know how it works"></label><label class="field-label">Viewer's problem<textarea id="briefProblem" class="textarea" rows="2" placeholder="What question or confusion are we solving?"></textarea></label><label class="field-label">Main takeaway<textarea id="briefTakeaway" class="textarea" rows="2" placeholder="What should the viewer understand or be able to do afterwards?"></textarea></label><label class="field-label">Your original angle<textarea id="briefAngle" class="textarea" rows="3" placeholder="A demonstration, analogy, local example, test or personal explanation you will contribute…"></textarea></label><label class="field-label">Sources to verify<textarea id="briefSources" class="textarea" rows="2" placeholder="Paste trustworthy sources and reference links…"></textarea></label><button class="primary-button" type="submit">Build my video brief ↗</button></form></div><div class="panel brief-output"><div class="eyebrow">YOUR CREATOR ASSISTANT</div><h3>Make the idea stronger</h3><p class="muted">Send your full brief directly to Gemini, or copy it for another tool. You remain the fact-checker and creative editor.</p><div class="assistant-tip"><span>✦</span><div><strong>Script quality test</strong><p>Can a beginner explain the main idea to someone else after watching?</p></div></div><div id="briefPromptPreview" class="prompt-preview">Complete the video brief to prepare your script-development prompt.</div><div class="button-stack"><button class="primary-button full" id="askGeminiBrief" disabled>Develop this script with CreatorDesk AI ↗</button><button class="outline-button full" id="copyBriefPrompt" disabled>Copy brief prompt</button></div><div class="small-note">Do not publish the first AI draft unchanged. Check every claim, add your own explanation and rewrite robotic sections.</div></div></div>
+        </section>
+
+        <section class="page" id="page-pipeline">
+          <div class="page-title-row"><div><div class="eyebrow">MAKE PROGRESS VISIBLE</div><h1>Production pipeline</h1><p class="muted">One clear next action for every video. Keep unfinished work from disappearing into your notes.</p></div><button class="primary-button" data-goto="ideas">＋ Add from ideas</button></div>
+          <div class="pipeline-board" id="pipelineBoard"></div>
+        </section>
+
+        <section class="page" id="page-calendar">
+          <div class="page-title-row"><div><div class="eyebrow">CONSISTENCY THAT FITS REAL LIFE</div><h1>Publishing calendar</h1><p class="muted">Start with a sustainable cadence. Change it when your workload or audience data tells you to.</p></div><button class="outline-button" id="calendarSettingsBtn">Edit schedule ⚙</button></div>
+          <div class="calendar-layout"><div class="panel"><div class="panel-head"><div><div class="eyebrow">UPCOMING PUBLISHING PLAN</div><h3>Next four weeks</h3></div><span class="schedule-pill">Africa/Lagos</span></div><div id="calendarList" class="calendar-list"></div></div><div class="panel reminder-panel"><div class="eyebrow">REMINDER SETTINGS</div><h3>Don't rely on memory</h3><p class="muted small">Create your own task reminders and focus timers in Timer & reminders. Android app notifications can fire while CreatorDesk is closed.</p><div class="reminder-status" id="calendarReminderStatus"><span class="status-dot warn"></span> Notifications not enabled</div><button class="primary-button full" id="enableCalendarReminder">Enable notifications</button><div class="small-note">Open Timer & reminders to create one-time, daily or weekly alerts. Browser mode remains best-effort.</div><hr class="line"><strong>Publishing rule</strong><p class="muted small">Do not upload just to satisfy a calendar. If the video fails the quality check, move the date and fix it.</p></div></div>
+        </section>
+
+        <section class="page" id="page-tools">
+          <div class="page-title-row"><div><div class="eyebrow">STAY ON TRACK</div><h1>Timer & reminders</h1><p class="muted">Run focus sessions, schedule one-time alerts, and keep your next creator task visible. Native Android notifications can arrive when the app is closed.</p></div><span class="schedule-pill" id="notificationModeLabel">Checking notification support…</span></div>
+          <div class="timer-reminder-grid">
+            <div class="panel timer-panel">
+              <div class="panel-head"><div><div class="eyebrow">COUNTDOWN TIMER</div><h3>Focus session</h3></div><span class="timer-live-dot" id="timerLiveDot"></span></div>
+              <form id="timerForm" class="form-stack">
+                <label class="field-label">What are you working on?<input id="timerLabel" class="text-input" maxlength="70" placeholder="e.g. Write my video script" value="Creator focus session"></label>
+                <div class="timer-input-row"><label class="field-label">Minutes<input id="timerMinutes" class="text-input" type="number" min="0" max="1440" value="25" inputmode="numeric"></label><label class="field-label">Seconds<input id="timerSeconds" class="text-input" type="number" min="0" max="59" value="0" inputmode="numeric"></label></div>
+                <div class="timer-presets"><button type="button" class="chip-button" data-timer-preset="300">5 min</button><button type="button" class="chip-button" data-timer-preset="900">15 min</button><button type="button" class="chip-button active" data-timer-preset="1500">25 min</button><button type="button" class="chip-button" data-timer-preset="3000">50 min</button></div>
+                <div class="timer-display-wrap"><div class="timer-display" id="timerDisplay">25:00</div><div class="timer-caption" id="timerCaption">Ready when you are</div></div>
+                <div class="timer-controls"><button class="primary-button" id="timerStart" type="button">Start timer</button><button class="outline-button" id="timerPause" type="button" disabled>Pause</button><button class="outline-button" id="timerReset" type="button">Reset</button></div>
+              </form>
+              <div class="small-note" id="timerNotificationNote">A notification will alert you when the timer ends. Keep notifications enabled.</div>
+            </div>
+            <div class="panel create-reminder-panel">
+              <div class="eyebrow">SCHEDULE A TASK</div><h3>Create a reminder</h3><p class="muted small">Examples: research a topic, record narration, edit a video, or publish a Short.</p>
+              <form id="reminderForm" class="form-stack">
+                <label class="field-label">Reminder title<input id="reminderTitle" class="text-input" maxlength="90" placeholder="e.g. Record video narration" required></label>
+                <label class="field-label">Details (optional)<textarea id="reminderBody" class="textarea" rows="2" maxlength="240" placeholder="What should you remember to do?"></textarea></label>
+                <label class="field-label">Date and time<input id="reminderDateTime" class="text-input" type="datetime-local" required></label>
+                <label class="field-label">Repeat<select id="reminderRepeat" class="select-input"><option value="none">One time only</option><option value="daily">Every day</option><option value="weekly">Every week</option></select></label>
+                <button class="primary-button full" type="submit">＋ Save reminder</button>
+              </form>
+              <div class="reminder-status" id="reminderStatus"><span class="status-dot warn"></span> Notification status checking…</div>
+              <button class="outline-button full" id="enableReminderPage" type="button">Enable notifications</button>
+            </div>
+          </div>
+          <div class="panel reminders-list-panel"><div class="panel-head"><div><div class="eyebrow">YOUR SCHEDULE</div><h3>Upcoming reminders</h3></div><span class="muted small" id="remindersSummary">No reminders scheduled</span></div><div id="customRemindersList" class="custom-reminders-list"><div class="empty-state compact"><strong>No reminders yet.</strong><p>Create a reminder above and it will appear here.</p></div></div></div>
+          <div class="native-reminder-note" id="nativeReminderNote"><strong>Notification behaviour</strong><p>When CreatorDesk is installed as the Android app, reminders are scheduled with Android's notification system and can still alert you when the app is closed. Android battery controls can delay some alarms. In browser mode, alerts are best-effort and may not run after the browser closes.</p></div>
+        </section>
+
+        <section class="page" id="page-analytics">
+          <div class="page-title-row"><div><div class="eyebrow">LEARN FROM THE AUDIENCE</div><h1>Performance</h1><p class="muted">Log your YouTube Studio numbers and make one evidence-based improvement at a time.</p></div><button class="primary-button" id="addMetricBtn">＋ Log snapshot</button></div>
+          <div class="analytics-grid"><div class="panel metric-main"><div class="eyebrow">LATEST SNAPSHOT</div><div class="metric-big" id="latestViews">—</div><div class="muted small">Latest recorded video views</div><div class="metric-strip"><div><strong id="latestCTR">—</strong><small>Impressions CTR</small></div><div><strong id="latestAVD">—</strong><small>Average view duration</small></div><div><strong id="latestSubs">—</strong><small>Subscribers</small></div></div></div><div class="panel"><div class="eyebrow">THE VIEWER JOURNEY</div><div class="journey-step"><span class="journey-no">1</span><div><strong>Appeal</strong><p>Did the title and thumbnail earn the click?</p></div></div><div class="journey-step"><span class="journey-no">2</span><div><strong>Engagement</strong><p>Did viewers stay and watch?</p></div></div><div class="journey-step"><span class="journey-no">3</span><div><strong>Satisfaction</strong><p>Did the video deliver value and earn trust?</p></div></div></div></div>
+          <div class="panel"><div class="panel-head"><div><div class="eyebrow">VIDEO SNAPSHOTS</div><h3>Recent performance log</h3></div><span class="muted small">Enter figures from YouTube Studio</span></div><div id="metricsTable" class="table-wrap"></div></div>
+          <div class="panel insight-panel"><div class="eyebrow">INTERPRETATION, NOT GUESSWORK</div><h3>What should you improve next?</h3><div id="metricInsight" class="muted">Log a video snapshot to receive a simple diagnostic prompt.</div></div>
+        </section>
+
+        <section class="page" id="page-guardrails">
+          <div class="page-title-row"><div><div class="eyebrow">PROTECT THE CHANNEL YOU ARE BUILDING</div><h1>Quality & policy</h1><p class="muted">A channel-wide standard to avoid the shortcuts that create weak videos, copyright trouble and monetization problems.</p></div><span class="guardrail-score" id="guardrailScore">0/8 passed</span></div>
+          <div class="guardrail-layout"><div class="panel"><div class="panel-head"><div><div class="eyebrow">PRE-PUBLISH REVIEW</div><h3>Video release checklist</h3></div><button class="tiny-link" id="resetChecks">Reset checks</button></div><p class="muted small">Tick each item only when it is genuinely true for this video. The checks reset when you start a different release review.</p><div id="guardrailChecks" class="guardrail-list"></div></div><div class="panel policy-panel"><div class="eyebrow">NON-NEGOTIABLES</div><h3>What we won't do</h3><div class="policy-item"><span class="no-icon">×</span><div><strong>No content scraping</strong><p>Don't download another creator's video and make cosmetic changes.</p></div></div><div class="policy-item"><span class="no-icon">×</span><div><strong>No mass-produced filler</strong><p>Don't publish interchangeable AI scripts, slideshows or generic narrations.</p></div></div><div class="policy-item"><span class="no-icon">×</span><div><strong>No fake growth</strong><p>Don't buy subscribers, views, comments or watch hours.</p></div></div><div class="policy-item"><span class="no-icon">×</span><div><strong>No unsupported claims</strong><p>Verify dates, security guidance, technical explanations and product claims.</p></div></div><div class="policy-item"><span class="no-icon">×</span><div><strong>No unlicensed assets</strong><p>Keep a record of rights and licences for music, images and footage.</p></div></div><a class="resource-link" href="https://support.google.com/youtube/answer/1311392" target="_blank" rel="noopener">Read YouTube monetization policies ↗</a></div></div>
+        </section>
+
+        <section class="page" id="page-settings">
+          <div class="page-title-row"><div><div class="eyebrow">MAKE THE WORKSPACE YOURS</div><h1>Settings & backup</h1><p class="muted">Set your publishing rhythm, connect public YouTube research and protect your work with exports.</p></div></div>
+          <div class="settings-grid"><div class="panel"><div class="eyebrow">CHANNEL SETUP</div><h3>Your publishing rhythm</h3><form id="settingsForm" class="form-stack"><label class="field-label">Channel name<input id="channelName" class="text-input" placeholder="Tech Explained"></label><label class="field-label">Main channel focus<select id="channelFocus" class="select-input"><option>Technology education</option><option>Cybersecurity education</option><option>Programming for beginners</option><option>Digital skills and tools</option></select></label><label class="field-label">Long-form upload day<select id="uploadDay" class="select-input"><option value="1">Monday</option><option value="2">Tuesday</option><option value="3">Wednesday</option><option value="4">Thursday</option><option value="5" selected>Friday</option><option value="6">Saturday</option><option value="0">Sunday</option></select></label><label class="field-label">Preferred upload time<input id="uploadTime" class="text-input" type="time" value="15:00"></label><label class="field-label">Shorts publishing<select id="shortsPlan" class="select-input"><option value="0">No Shorts for now</option><option value="1" selected>One Short on Saturday</option><option value="2">Two Shorts: Saturday and Sunday</option></select></label><button class="primary-button" type="submit">Save channel settings</button></form></div>
+            <div class="panel"><div class="eyebrow">SERVER-SIDE AI CONNECTION</div><h3>Gemini and YouTube keys</h3><p class="muted small">API keys are configured as server environment variables, never pasted into this browser. The app checks their connection in CreatorDesk AI.</p><div class="server-key-row"><b>GEMINI_API_KEY</b><span>Required for AI chat and video analysis</span></div><div class="server-key-row"><b>YOUTUBE_API_KEY</b><span>Optional, for public video search and metadata</span></div><label class="field-label">AI server URL (Android app only)<input id="apiServerUrl" class="text-input" type="url" inputmode="url" placeholder="https://your-creatordesk-server.example.com"></label><button class="outline-button full" id="saveApiServerUrl" type="button">Save AI server address</button><div class="small-note">For the Android app, enter the HTTPS address of your deployed CreatorDesk Node server. This address is not an API key. Gemini credentials stay on that server.</div><div class="small-note">Create a Gemini key in Google AI Studio. Restrict keys where the provider supports it. Never send API keys through chat or place them in frontend code, screenshots, or public repositories.</div><a class="resource-link" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio API keys ↗</a><a class="resource-link" href="https://developers.google.com/youtube/v3/getting-started" target="_blank" rel="noopener">YouTube Data API guide ↗</a></div>
+            <div class="panel"><div class="eyebrow">YOUR DATA</div><h3>Backup and restore</h3><p class="muted small">Export ideas, scripts, timers, reminders, schedule, research notes and performance logs to a JSON backup file.</p><div class="button-stack"><button class="primary-button full" id="exportData">Download my backup</button><button class="outline-button full" id="installPwaBtn" hidden>Install CreatorDesk</button><label class="outline-button full file-label">Import a backup<input id="importData" type="file" accept="application/json" hidden></label><button class="text-button danger-text" id="clearData">Clear all local data</button></div><div class="small-note">Your records are stored on this device, not synced to an online account. Back up before changing phones or clearing browser data.</div></div>
+            <div class="panel"><div class="eyebrow">REMINDERS</div><h3>Permission status</h3><div id="settingsReminderStatus" class="reminder-status"><span class="status-dot warn"></span> Checking browser support…</div><button class="outline-button full" id="enableReminderSettings">Request notification permission</button><div class="small-note">Use Timer & reminders to create alerts. On Android app builds, reminders are handled by Android notifications; browser mode has background limits.</div></div></div>
+        </section>
+      </div>
+      <footer class="app-footer"><span>CreatorDesk 2.1 · AI creator workspace and focus tools</span><span>Originality first. Useful videos always.</span></footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-head"><div><div class="eyebrow" id="modalEyebrow">WORKSPACE</div><h2 id="modalTitle">Add an idea</h2></div><button class="icon-button" id="closeModal" aria-label="Close">×</button></div><div id="modalBody"></div></div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+  <script src="ai.js"></script>
+</body>
+</html>

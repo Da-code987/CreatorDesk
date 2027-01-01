@@ -1,0 +1,17 @@
+{
+  "name": "CreatorDesk 2.1 - Creator Workspace",
+  "short_name": "CreatorDesk",
+  "description": "Create videos, run focus timers and schedule creator reminders.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0e1118",
+  "theme_color": "#10131b",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
